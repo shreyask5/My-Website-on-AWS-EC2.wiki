@@ -69,7 +69,7 @@ This document outlines the steps taken to host a website using AWS's EC2 instanc
 
 ### Visual Representation
 
-![Current Setup](path/to/your/image.png)
+![Current Setup](https://shreyask-website.s3.eu-north-1.amazonaws.com/github-images/Screenshot+2024-06-03+182716.png)
 
 ### Conclusion
 
