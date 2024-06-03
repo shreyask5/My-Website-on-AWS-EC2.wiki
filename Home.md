@@ -17,7 +17,7 @@ Future steps involve configuring Caddy fully and considering a custom domain for
 This document outlines the steps taken to host a website using AWS's EC2 instance. The project involves setting up an EC2 instance, configuring security groups, installing necessary software, and addressing challenges related to HTTPS.
 
 <details>
-  <summary style="font-weight: bold; font-size: 1.2em;">>Steps</summary>
+  <summary style="font-weight: bold; font-size: 1.2em;">Steps</summary>
 
 1. **Creating an AWS Account**
    - Registered for an AWS account to utilize Amazon Web Services for hosting the website.
