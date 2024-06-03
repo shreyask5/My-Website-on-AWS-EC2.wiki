@@ -1,5 +1,4 @@
 # Project Documentation: Hosting a Website on AWS EC2
-## Project Summary
 
 I am hosting a website on AWS EC2. The setup includes:
 
@@ -10,6 +9,7 @@ I am hosting a website on AWS EC2. The setup includes:
 - **HTTPS**: Switching to Caddy server for automatic HTTPS.
 
 Future steps involve configuring Caddy fully and considering a custom domain for improved SSL management.
+
 
 
 ## Version 0.0
