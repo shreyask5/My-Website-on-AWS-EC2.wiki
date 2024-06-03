@@ -1,14 +1,14 @@
 # Project Documentation: Hosting a Website on AWS EC2
 
-I am hosting a website on AWS EC2. The setup includes:
+## I am hosting a website on AWS EC2. The setup includes:
 
-- **AWS EC2 Instance**: Ubuntu OS, t2.micro type, Mumbai region.
-- **Security**: Configured security groups for SSH and public access.
-- **Static IP**: Assigned an Elastic IP.
-- **Servers**: Using Docker and Nginx for an HTTP server and reverse proxy with self-signed SSL.
-- **HTTPS**: Switching to Caddy server for automatic HTTPS.
+## - **AWS EC2 Instance**: Ubuntu OS, t2.micro type, Mumbai region.
+## - **Security**: Configured security groups for SSH and public access.
+## - **Static IP**: Assigned an Elastic IP.
+## - **Servers**: Using Docker and Nginx for an HTTP server and reverse proxy with self-signed SSL.
+## - **HTTPS**: Switching to Caddy server for automatic HTTPS.
 
-Future steps involve configuring Caddy fully and considering a custom domain for improved SSL management.
+## Future steps involve configuring Caddy fully and considering a custom domain for improved SSL management.
 
 
 
