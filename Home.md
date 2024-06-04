@@ -10,10 +10,10 @@ I am hosting a website on AWS EC2. The setup includes:
 
 Future steps involve configuring Caddy fully and considering a custom domain for improved SSL management.
 
-
 ## Version 0.0 (03/06/2024)
 
 ### Overview
+
 This document outlines the steps taken to host a website using AWS's EC2 instance. The project involves setting up an EC2 instance, configuring security groups, installing necessary software, and addressing challenges related to HTTPS.
 
 <details>
@@ -74,9 +74,61 @@ This document outlines the steps taken to host a website using AWS's EC2 instanc
 
 ![Current Setup2](https://shreyask-website.s3.eu-north-1.amazonaws.com/github-images/Screenshot+2024-06-03+182744.png) ![Current Setup](https://shreyask-website.s3.eu-north-1.amazonaws.com/github-images/Screenshot+2024-06-03+182716.png)
 
-
 ### Conclusion
 
 This project demonstrates the setup of a basic website hosted on AWS EC2, utilizing Docker and Nginx, and transitioning to Caddy for improved HTTPS support. Future improvements will focus on acquiring a custom domain and optimizing security configurations.
 
+## Version 0.1 (04/06/2024)
 
+### Overview
+
+This update outlines the steps taken to transition from Nginx to Caddy for easier HTTPS implementation and the issues encountered with SSL certification due to the lack of a custom domain.
+
+<details>
+  <summary><h3>Steps</h3></summary>
+
+1. **Stopping Nginx and Installing Caddy**
+   - **Stopped Nginx**: As part of transitioning to Caddy, the existing Nginx service was stopped.
+   - **Installing Caddy**:
+     - Caddy was chosen due to its simplicity and features such as automatic HTTPS, HTTP/2 support, and easy configuration.
+     - Installation steps for Caddy included:
+       1. Adding the Caddy repository to the system.
+       2. Installing Caddy using the package manager.
+       3. Starting the Caddy service and configuring it to start on boot.
+
+2. **Understanding Caddy's Automatic HTTPS**
+   - Caddy simplifies the process of setting up HTTPS by automatically obtaining and renewing SSL certificates.
+   - Caddy uses Let's Encrypt to issue SSL certificates, which requires ownership of a valid domain.
+
+3. **Challenges with SSL Certification**
+   - **Requirement of a Valid Domain**: Let's Encrypt, the service Caddy uses for automatic HTTPS, requires a valid domain name.
+   - **Current Setup Limitations**: The website currently uses an Elastic IP and the default domain provided by AWS, which are not sufficient for obtaining SSL certificates from Let's Encrypt.
+   - **SSL Certificate Options**: 
+     - Since there is no custom domain, Let's Encrypt cannot issue SSL certificates for the current setup.
+     - This limitation means that Caddy's automatic HTTPS feature cannot be fully utilized without acquiring a custom domain.
+
+4. **Shifting Focus to HTTP**
+   - **Abandoning HTTPS for Now**: Due to the limitations with SSL certification, the focus was shifted back to HTTP.
+   - **Browser Defaults to HTTPS**: Noticed that most browsers default to HTTPS when entering a domain name. This resulted in errors because there was no valid SSL certificate.
+   - **Redirecting HTTPS to HTTP**:
+     - Configured the server to handle HTTPS requests by redirecting them to HTTP.
+     - This workaround ensures that the website loads instantly without requiring users to manually change HTTPS to HTTP in the URL.
+
+</details>
+
+### Current Configuration
+
+- **Instance Type**: t2.micro
+- **Operating System**: Ubuntu
+- **Web Server**: Reverted back to Nginx with a configuration to handle HTTPS requests and redirect to HTTP.
+- **Static IP**: Assigned via AWS Elastic IP
+
+### Challenges and Next Steps
+
+- **Domain Acquisition**: Consider acquiring a custom domain for better SSL certificate management and a more professional web presence.
+- **HTTPS Implementation**: Once a custom domain is acquired, reconfigure Caddy for automatic HTTPS.
+- **User Experience**: Ensure that the user experience is seamless by addressing browser warnings and redirects.
+
+### Conclusion
+
+This update highlights the challenges encountered with SSL certification using Caddy and the decision to revert to HTTP due to the lack of a custom domain. Future improvements will focus on acquiring a custom domain and reconfiguring the server for HTTPS support.
