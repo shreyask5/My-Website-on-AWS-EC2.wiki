@@ -6,7 +6,7 @@ I am hosting a website on AWS EC2. The setup includes:
 - **Security**: Configured security groups for SSH and public access.
 - **Static IP**: Assigned an Elastic IP.
 - **Servers**: Using Docker and Nginx for an HTTP server and reverse proxy with self-signed SSL.
-- **HTTPS**: Switching to Caddy server for automatic HTTPS.
+- **HTTPS**: Initially planned to switch to Caddy server for automatic HTTPS, but HTTPS is not supported for servers without a valid custom domain. Since my domain and IP are managed by Amazon, I cannot obtain an SSL certificate.
 
 Future steps involve configuring Caddy fully and considering a custom domain for improved SSL management.
 
